@@ -2,7 +2,9 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>CURRY 御用健康手冊</title>
   <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -14,7 +16,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
 
   <script>
-    // Configure warm Japanese Shiba cream & orange palette
     tailwind.config = {
       theme: {
         extend: {
@@ -42,8 +43,14 @@
   </script>
 
   <style>
-    /* Base styling & iOS input zoom prevention (16px minimum on form fields) */
+    * {
+      box-sizing: border-box;
+    }
     html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
       font-family: 'Noto Sans TC', 'Inter', sans-serif;
       background-color: #FDF8F2;
       color: #4A3728;
@@ -79,7 +86,7 @@
       background-color: #FFE7CC;
     }
     .calendar-cell {
-      aspect-ratio: 1 / 1.08;
+      aspect-ratio: 1 / 1.06;
       transition: transform 0.12s ease, border-color 0.12s ease;
     }
     .calendar-cell:active {
@@ -90,12 +97,15 @@
       background-color: #FFF2E2 !important;
       box-shadow: 0 4px 12px rgba(217, 114, 36, 0.16);
     }
+    .top-header-safe {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
     .bottom-nav-safe {
-      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+      padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
     }
     ::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
+      width: 4px;
+      height: 4px;
     }
     ::-webkit-scrollbar-thumb {
       background: #E2C6AE;
@@ -103,18 +113,17 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center">
+<body class="w-full min-h-[100dvh] bg-[#FDF8F2]">
 
-  <!-- iPhone-friendly centered mobile container -->
-  <div class="w-full max-w-lg min-h-screen flex flex-col bg-[#FDF8F2] shadow-xl relative pb-24">
+  <!-- Full-bleed edge-to-edge mobile layout (centered max-w-lg only on desktop) -->
+  <div class="w-full sm:max-w-lg sm:mx-auto min-h-[100dvh] flex flex-col bg-[#FDF8F2] sm:shadow-xl relative pb-24">
 
     <!-- ==================== Sticky Top Header ==================== -->
-    <header class="sticky top-0 z-30 bg-[#FDF8F2]/95 backdrop-blur-md border-b border-[#F0DFCE] px-4 py-3">
+    <header class="sticky top-0 z-30 bg-[#FDF8F2]/95 backdrop-blur-md border-b border-[#F0DFCE] px-3.5 pb-3 top-header-safe">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <!-- Cute Shiba SVG Avatar -->
-          <div class="w-11 h-11 rounded-2xl bg-[#FFE9D2] border border-[#F5CCA6] flex items-center justify-center shadow-xs shrink-0">
-            <svg viewBox="0 0 100 100" class="w-9 h-9">
+          <div class="w-10 h-10 rounded-2xl bg-[#FFE9D2] border border-[#F5CCA6] flex items-center justify-center shadow-xs shrink-0">
+            <svg viewBox="0 0 100 100" class="w-8 h-8">
               <polygon points="18,42 26,12 46,30" fill="#D97A2B"/>
               <polygon points="23,38 28,19 41,31" fill="#FAD4B4"/>
               <polygon points="82,42 74,12 54,30" fill="#D97A2B"/>
@@ -139,12 +148,10 @@
           </div>
         </div>
 
-        <!-- Quick utility buttons -->
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="exportAllICS()" title="匯出全部提醒 (.ics)"
             class="shiba-btn-soft text-xs font-bold px-2.5 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
             <span>📅</span>
-            <span class="hidden xs:inline">匯出</span>
           </button>
           <button type="button" onclick="openBackupModal()" title="備份 / 還原"
             class="bg-white active:bg-[#FAF1E6] text-[#6E533E] border border-[#E7D4C0] text-xs font-bold px-2.5 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
@@ -155,19 +162,18 @@
     </header>
 
     <!-- ==================== Tab Views Container ==================== -->
-    <main class="flex-1 px-4 pt-4 space-y-4">
+    <main class="flex-1 px-3.5 pt-3.5 space-y-4">
 
-      <!-- TAB 1: 每日紀錄 (Daily Journal: Monthly Calendar + 1 Photo + Note Session) -->
-      <section id="tab-daily" class="tab-panel space-y-4">
-        <!-- Compact Monthly Calendar -->
-        <div class="shiba-card p-4">
+      <!-- TAB 1: 每日紀錄 -->
+      <section id="tab-daily" class="tab-panel space-y-3.5">
+        <div class="shiba-card p-3.5">
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="changeCalendarMonth(-1)"
                 class="w-9 h-9 rounded-xl border border-[#EAD9C8] bg-[#FFFDF9] active:bg-[#FFF3E4] font-bold text-[#6E533E] flex items-center justify-center cursor-pointer">
                 ◀
               </button>
-              <h2 id="calendarMonthLabel" class="text-base font-black text-[#4A3728] min-w-[116px] text-center">
+              <h2 id="calendarMonthLabel" class="text-base font-black text-[#4A3728] min-w-[114px] text-center">
                 2026 年 12 月
               </h2>
               <button type="button" onclick="changeCalendarMonth(1)"
@@ -191,13 +197,10 @@
             <div class="text-amber-600">六</div>
           </div>
 
-          <div id="calendarGrid" class="grid grid-cols-7 gap-1">
-            <!-- Dynamically populated -->
-          </div>
+          <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
         </div>
 
-        <!-- Selected Day Editor: 1 Photo + Note Session -->
-        <div class="shiba-card p-4 space-y-4">
+        <div class="shiba-card p-3.5 space-y-3.5">
           <div class="flex items-center justify-between border-b border-[#F3E5D8] pb-2.5">
             <div>
               <span class="text-xs font-bold text-[#B85D19]">正在檢視 / 編輯日期</span>
@@ -206,7 +209,6 @@
             <span id="dailySavedBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F4EFEA] text-[#8C705A]">尚未有紀錄</span>
           </div>
 
-          <!-- 每日一張相片上傳區 -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
               <label class="text-xs font-bold text-[#6E533E]">📷 今日御照（限 1 張）</label>
@@ -237,7 +239,6 @@
             </div>
           </div>
 
-          <!-- Note Session -->
           <div>
             <label for="dailyNoteInput" class="block text-xs font-bold text-[#6E533E] mb-1.5">📝 Note Session（生活筆記與狀態）</label>
             <div class="flex flex-wrap gap-1.5 mb-2">
@@ -262,7 +263,7 @@
         </div>
       </section>
 
-      <!-- TAB 2: 定期護理 (Recurring Care) -->
+      <!-- TAB 2: 定期護理 -->
       <section id="tab-care" class="tab-panel hidden space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
@@ -273,12 +274,10 @@
             ＋ 新增項目
           </button>
         </div>
-        <div id="careCardsGrid" class="space-y-3">
-          <!-- Dynamically populated -->
-        </div>
+        <div id="careCardsGrid" class="space-y-3"></div>
       </section>
 
-      <!-- TAB 3: 體重變化趨勢 (Weight Trend) -->
+      <!-- TAB 3: 體重變化趨勢 -->
       <section id="tab-weight" class="tab-panel hidden space-y-4">
         <div class="shiba-card p-4">
           <div class="flex items-center justify-between mb-3">
@@ -305,13 +304,11 @@
 
         <div class="shiba-card p-4">
           <h3 class="text-xs font-black text-[#6E533E] mb-2.5">⚖️ 體重歷史明細</h3>
-          <div id="weightHistoryList" class="space-y-2 max-h-60 overflow-y-auto pr-0.5">
-            <!-- Dynamically populated -->
-          </div>
+          <div id="weightHistoryList" class="space-y-2 max-h-60 overflow-y-auto pr-0.5"></div>
         </div>
       </section>
 
-      <!-- TAB 4: 醫療病歷 (Vet Logs) -->
+      <!-- TAB 4: 醫療病歷 -->
       <section id="tab-vet" class="tab-panel hidden space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
@@ -322,12 +319,10 @@
             ＋ 新增病歷
           </button>
         </div>
-        <div id="vetListContainer" class="space-y-3">
-          <!-- Dynamically populated -->
-        </div>
+        <div id="vetListContainer" class="space-y-3"></div>
       </section>
 
-      <!-- TAB 5: 狗牌資料 (Dog Tag & Profile) -->
+      <!-- TAB 5: 狗牌資料 -->
       <section id="tab-tag" class="tab-panel hidden space-y-4">
         <div class="shiba-card p-4 space-y-4">
           <div class="flex items-start justify-between gap-2">
@@ -350,7 +345,6 @@
             </button>
           </div>
 
-          <!-- Dog Tag & Microchip Card -->
           <div class="bg-[#FFF9F2] border border-[#F3DEC7] rounded-2xl p-3.5 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-black text-[#B85D19]">🐕 狗牌與晶片登記資料</span>
@@ -392,10 +386,9 @@
 
     </main>
 
-    <!-- ==================== Fixed Bottom 5-Tab Navigation Bar ==================== -->
-    <!-- Order: 1.每日紀錄 2.定期護理 3.體重變化趨勢 4.醫療病歷 5.狗牌資料 -->
+    <!-- ==================== Fixed Edge-to-Edge Bottom 5-Tab Navigation Bar ==================== -->
     <nav aria-label="主要功能導覽"
-      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg z-40 bg-[#FFFDF9]/95 backdrop-blur-md border-t border-[#EEDCC8] px-1.5 pt-1.5 bottom-nav-safe shadow-[0_-4px_16px_rgba(74,55,40,0.06)]">
+      class="fixed bottom-0 left-0 right-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 w-full sm:max-w-lg z-40 bg-[#FFFDF9]/98 backdrop-blur-md border-t border-[#EEDCC8] px-1.5 pt-1.5 bottom-nav-safe shadow-[0_-4px_16px_rgba(74,55,40,0.06)]">
       <div class="grid grid-cols-5 gap-0.5 text-[10px]">
         <button type="button" data-tab="daily" onclick="switchTab('daily')"
           class="nav-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[#D97224] bg-[#FFF3E4] font-bold transition cursor-pointer">
@@ -774,7 +767,6 @@
       }[m]));
     }
 
-    // Compress uploaded images to keep localStorage lightweight
     function compressImageFile(file, maxWidth = 800, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -802,7 +794,6 @@
       });
     }
 
-    // ================= Bottom 5-Tab Switcher =================
     function switchTab(tabName) {
       const validTabs = ['daily', 'care', 'weight', 'vet', 'tag'];
       const targetTab = validTabs.includes(tabName) ? tabName : 'daily';
@@ -828,7 +819,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ================= 1. 每日紀錄 (Daily Journal) =================
+    // ================= 1. 每日紀錄 =================
     function renderCalendar() {
       const grid = document.getElementById('calendarGrid');
       grid.innerHTML = '';
@@ -990,7 +981,7 @@
       showToast(`🗑️ 已清空 ${selectedDailyDate} 紀錄`);
     }
 
-    // ================= 2. 定期護理 (Recurring Care) =================
+    // ================= 2. 定期護理 =================
     function getCategoryIcon(cat) {
       const map = {
         '杜蟲藥': '💊',
@@ -1148,7 +1139,7 @@
       showToast('🗑️ 已刪除該護理項目');
     }
 
-    // ================= 3. 體重變化趨勢 (Weight Trend) =================
+    // ================= 3. 體重變化趨勢 =================
     function renderWeights() {
       const sorted = [...appData.weights].sort((a, b) => a.date.localeCompare(b.date));
       const latestDisplay = document.getElementById('latestWeightDisplay');
@@ -1248,7 +1239,7 @@
       renderWeights();
     }
 
-    // ================= 4. 醫療病歷 (Vet Logs) =================
+    // ================= 4. 醫療病歷 =================
     function renderVetVisits() {
       const container = document.getElementById('vetListContainer');
       container.innerHTML = '';
@@ -1329,7 +1320,7 @@
       renderVetVisits();
     }
 
-    // ================= 5. 狗牌資料 (Dog Tag & Profile) =================
+    // ================= 5. 狗牌資料 =================
     function calculateAgeText(birthDateStr, fallbackAgeText = '') {
       if (!birthDateStr) {
         return fallbackAgeText || '尚未設定出生日期';
@@ -1595,7 +1586,6 @@
       e.target.value = '';
     }
 
-    // ================= Initialization =================
     function initAll() {
       try {
         const weightDateInput = document.getElementById('weightDateInput');
