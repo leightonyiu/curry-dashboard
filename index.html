@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>CURRY 柴犬大帝 • 御用健康手帖</title>
+  <title>CURRY 御用健康手冊</title>
   <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Load Chart.js for weight trend line chart -->
@@ -134,8 +134,8 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <h1 class="text-base font-black tracking-tight text-[#4A3728] truncate">CURRY 柴犬大帝 • 御用健康手帖</h1>
-            <p id="headerSubStatus" class="text-[11px] text-[#8C705A] truncate">本汪御准 🐾 • 每日起居與健康管家</p>
+            <h1 class="text-base font-black tracking-tight text-[#4A3728] truncate">CURRY 御用健康手冊</h1>
+            <p id="headerSubStatus" class="text-[11px] text-[#8C705A] truncate">本汪今日好乖 • 奴才請準時進貢與護理 🐾</p>
           </div>
         </div>
 
@@ -200,19 +200,17 @@
         <div class="shiba-card p-4 space-y-4">
           <div class="flex items-center justify-between border-b border-[#F3E5D8] pb-2.5">
             <div>
-              <span class="text-[11px] font-bold text-[#B85D19] block">每日起居注</span>
+              <span class="text-xs font-bold text-[#B85D19]">正在檢視 / 編輯日期</span>
               <h3 id="selectedDateHeading" class="text-base font-black text-[#4A3728]">2026-12-14</h3>
             </div>
-            <span id="dailySavedBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F4EFEA] text-[#8C705A]">
-              尚未有紀錄
-            </span>
+            <span id="dailySavedBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F4EFEA] text-[#8C705A]">尚未有紀錄</span>
           </div>
 
-          <!-- Daily 1 Photo Uploader -->
+          <!-- 每日一張相片上傳區 -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <label class="text-xs font-bold text-[#6E533E]">📷 每日一張相（自動壓縮）</label>
-              <div class="flex items-center gap-2.5">
+              <label class="text-xs font-bold text-[#6E533E]">📷 今日御照（限 1 張）</label>
+              <div class="flex items-center gap-2">
                 <button type="button" onclick="triggerDailyPhotoInput()" class="text-xs font-bold text-[#D97224] cursor-pointer">
                   更換相片
                 </button>
@@ -225,15 +223,15 @@
             <input type="file" id="dailyPhotoInput" accept="image/*" class="hidden" onchange="handleDailyPhotoUpload(event)" />
 
             <div id="dailyPhotoDropzone" onclick="triggerDailyPhotoInput()"
-              class="relative w-full h-52 rounded-2xl border-2 border-dashed border-[#E6C9AE] bg-[#FFF9F2] active:bg-[#FFF3E4] cursor-pointer flex flex-col items-center justify-center overflow-hidden transition">
+              class="relative w-full h-48 rounded-2xl border-2 border-dashed border-[#E6C9AE] bg-[#FFF9F2] active:bg-[#FFF3E4] cursor-pointer flex flex-col items-center justify-center overflow-hidden transition">
               <div id="dailyPhotoPlaceholder" class="text-center p-4">
                 <div class="text-3xl mb-1">🐕📸</div>
-                <p class="text-xs font-bold text-[#6E533E]">點擊拍攝或上傳 CURRY 今日萌照</p>
-                <p class="text-[11px] text-[#9A7E68] mt-0.5">每日精選 1 張，自動壓縮保存於本機</p>
+                <p class="text-xs font-bold text-[#6E533E]">點擊拍攝或上傳 CURRY 今日靚相</p>
+                <p class="text-[11px] text-[#9A7E68] mt-0.5">自動壓縮保存於本機瀏覽器</p>
               </div>
-              <img id="dailyPhotoPreview" src="" alt="CURRY Daily Photo" class="hidden w-full h-full object-cover" />
+              <img id="dailyPhotoPreview" src="" alt="Daily Shiba" class="hidden w-full h-full object-cover" />
               <button type="button" id="zoomDailyPhotoBtn" onclick="event.stopPropagation(); previewCurrentDailyPhoto()"
-                class="hidden absolute bottom-2.5 right-2.5 bg-black/65 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer">
+                class="hidden absolute bottom-2.5 right-2.5 bg-black/65 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg cursor-pointer">
                 🔍 放大
               </button>
             </div>
@@ -241,173 +239,150 @@
 
           <!-- Note Session -->
           <div>
-            <label for="dailyNoteInput" class="block text-xs font-bold text-[#6E533E] mb-1.5">
-              📝 Note Session（生活筆記）
-            </label>
+            <label for="dailyNoteInput" class="block text-xs font-bold text-[#6E533E] mb-1.5">📝 Note Session（生活筆記與狀態）</label>
             <div class="flex flex-wrap gap-1.5 mb-2">
               <button type="button" onclick="appendMoodTag('食慾極佳 🍖')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#FFF3E4] text-[#B85D19] active:bg-[#FFE4C4] cursor-pointer">+ 食慾極佳 🍖</button>
               <button type="button" onclick="appendMoodTag('便便靚仔 💩')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#FFF3E4] text-[#B85D19] active:bg-[#FFE4C4] cursor-pointer">+ 便便靚仔 💩</button>
               <button type="button" onclick="appendMoodTag('散步放電 🐕')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#FFF3E4] text-[#B85D19] active:bg-[#FFE4C4] cursor-pointer">+ 散步放電 🐕</button>
-              <button type="button" onclick="appendMoodTag('風乾肉乾 🍗')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#FFF3E4] text-[#B85D19] active:bg-[#FFE4C4] cursor-pointer">+ 風乾肉乾 🍗</button>
+              <button type="button" onclick="appendMoodTag('食風乾肉乾 🍗')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#FFF3E4] text-[#B85D19] active:bg-[#FFE4C4] cursor-pointer">+ 食風乾肉乾 🍗</button>
               <button type="button" onclick="appendMoodTag('護食傾向 ⚠️')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 active:bg-rose-100 cursor-pointer">+ 護食傾向 ⚠️</button>
             </div>
             <textarea id="dailyNoteInput" rows="3" placeholder="記錄今日食量、散步路線、訓練表現或可愛瞬間..."
-              class="w-full rounded-xl border border-[#E5D2BF] bg-[#FFFDF9] px-3.5 py-2.5 focus:outline-none focus:border-[#E88D38]"></textarea>
+              class="w-full rounded-xl border border-[#E5D2BF] bg-[#FFFDF9] px-3 py-2.5 focus:outline-none focus:border-[#E88D38]"></textarea>
           </div>
 
           <div class="flex items-center justify-between gap-2 pt-1">
-            <button type="button" onclick="clearDailyEntry()" class="text-xs font-bold text-[#9A7E68] active:text-rose-600 px-2 py-2.5 cursor-pointer">
+            <button type="button" onclick="clearDailyEntry()" class="text-xs font-bold text-[#9A7E68] hover:text-rose-600 px-2 py-2.5 cursor-pointer">
               清空當日
             </button>
-            <button type="button" onclick="saveDailyEntry()" class="shiba-btn-primary text-sm font-bold px-5 py-3 rounded-xl shadow-sm flex items-center gap-1.5 cursor-pointer">
+            <button type="button" onclick="saveDailyEntry()" class="shiba-btn-primary text-xs font-bold px-5 py-3 rounded-xl shadow-sm flex items-center gap-1.5 cursor-pointer">
               <span>💾</span> 儲存今日紀錄
             </button>
           </div>
         </div>
       </section>
 
-      <!-- TAB 2: 定期護理 (Recurring Care Countdown Cards) -->
-      <section id="tab-care" class="tab-panel hidden space-y-3.5">
+      <!-- TAB 2: 定期護理 (Recurring Care) -->
+      <section id="tab-care" class="tab-panel hidden space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg font-black text-[#4A3728]">⏰ 御用定期護理倒數</h2>
-            <p class="text-xs text-[#8C705A]">杜蟲藥、心絲蟲、沖涼與疫苗提醒</p>
+            <h2 class="text-base font-black text-[#4A3728]">⏰ 御用定期護理與用藥</h2>
+            <p class="text-xs text-[#8C705A]">完成後按「今日已完成」自動推算下次日期</p>
           </div>
           <button type="button" onclick="openCareModal()" class="shiba-btn-primary text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-sm cursor-pointer">
             ＋ 新增項目
           </button>
         </div>
-
         <div id="careCardsGrid" class="space-y-3">
           <!-- Dynamically populated -->
         </div>
       </section>
 
-      <!-- TAB 3: 體重變化趨勢 (Weight Trend Line Chart) -->
+      <!-- TAB 3: 體重變化趨勢 (Weight Trend) -->
       <section id="tab-weight" class="tab-panel hidden space-y-4">
-        <!-- Latest weight summary banner -->
-        <div class="shiba-card p-4 flex items-center justify-between">
-          <div>
-            <span class="text-xs font-bold text-[#8C705A]">最近體重紀錄</span>
-            <div class="flex items-baseline gap-1.5 mt-0.5">
-              <span id="latestWeightDisplay" class="text-3xl font-black text-[#D97224]">--</span>
-              <span class="text-sm font-bold text-[#8C705A]">kg</span>
-            </div>
-            <p id="weightDiffDisplay" class="text-xs text-[#9A7E68] mt-0.5">尚未有足夠紀錄</p>
-          </div>
-          <div class="w-12 h-12 rounded-2xl bg-[#FFF3E4] flex items-center justify-center text-2xl">
-            ⚖️
-          </div>
-        </div>
-
-        <!-- Quick weight input form -->
-        <form onsubmit="addWeightRecord(event)" class="shiba-card p-4 space-y-3">
-          <h3 class="text-xs font-black text-[#6E533E]">記錄新體重</h3>
-          <div class="grid grid-cols-12 gap-2">
-            <input type="date" id="weightDateInput" required
-              class="col-span-6 rounded-xl border border-[#E5D2BF] bg-[#FFFDF9] px-3 py-2.5 font-medium" />
-            <input type="number" id="weightValInput" step="0.05" min="1" max="40" placeholder="kg (如 10.8)" required
-              class="col-span-6 rounded-xl border border-[#E5D2BF] bg-[#FFFDF9] px-3 py-2.5 font-bold" />
-          </div>
-          <button type="submit" class="w-full shiba-btn-primary py-3 rounded-xl text-sm font-bold shadow-sm cursor-pointer">
-            ＋ 新增體重紀錄
-          </button>
-        </form>
-
-        <!-- Chart.js Line Chart -->
         <div class="shiba-card p-4">
-          <h3 class="text-xs font-black text-[#6E533E] mb-3">體重變化折線圖</h3>
-          <div class="relative h-56 w-full">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-xs font-bold text-[#8C705A]">最近體重</span>
+              <div class="flex items-baseline gap-1.5 mt-0.5">
+                <span id="latestWeightDisplay" class="text-3xl font-black text-[#D97224]">--</span>
+                <span class="text-sm font-bold text-[#8C705A]">kg</span>
+              </div>
+            </div>
+            <span id="weightDiffDisplay" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#FFF3E4] text-[#B85D19]">--</span>
+          </div>
+
+          <form onsubmit="addWeightRecord(event)" class="grid grid-cols-12 gap-2 bg-[#FFF9F2] p-2.5 rounded-xl border border-[#F3DEC7] mb-4">
+            <input type="date" id="weightDateInput" required class="col-span-5 rounded-lg border border-[#E5D2BF] bg-white px-2 py-2 font-medium" />
+            <input type="number" id="weightValInput" step="0.05" min="1" max="40" placeholder="kg" required class="col-span-4 rounded-lg border border-[#E5D2BF] bg-white px-2.5 py-2 font-bold" />
+            <button type="submit" class="col-span-3 shiba-btn-primary rounded-lg text-xs font-bold py-2 cursor-pointer">＋ 記錄</button>
+          </form>
+
+          <div class="relative h-52 w-full">
             <canvas id="weightChart"></canvas>
           </div>
         </div>
 
-        <!-- Weight history list -->
         <div class="shiba-card p-4">
-          <h3 class="text-xs font-black text-[#6E533E] mb-2.5">體重歷史明細</h3>
-          <div id="weightHistoryList" class="space-y-2 max-h-56 overflow-y-auto">
+          <h3 class="text-xs font-black text-[#6E533E] mb-2.5">⚖️ 體重歷史明細</h3>
+          <div id="weightHistoryList" class="space-y-2 max-h-60 overflow-y-auto pr-0.5">
             <!-- Dynamically populated -->
           </div>
         </div>
       </section>
 
-      <!-- TAB 4: 醫療病歷 (Vet Visit Logs & Compressed Receipts) -->
-      <section id="tab-vet" class="tab-panel hidden space-y-3.5">
+      <!-- TAB 4: 醫療病歷 (Vet Logs) -->
+      <section id="tab-vet" class="tab-panel hidden space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg font-black text-[#4A3728]">🏥 太醫院看診與單據</h2>
-            <p class="text-xs text-[#8C705A]">保存診所病歷、處方醫囑及收據照片</p>
+            <h2 class="text-base font-black text-[#4A3728]">🏥 太醫院醫療病歷與單據</h2>
+            <p class="text-xs text-[#8C705A]">保存看診紀錄、處方醫囑與收據相片</p>
           </div>
           <button type="button" onclick="openVetModal()" class="shiba-btn-primary text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-sm cursor-pointer">
-            ＋ 新增看診
+            ＋ 新增病歷
           </button>
         </div>
-
         <div id="vetListContainer" class="space-y-3">
           <!-- Dynamically populated -->
         </div>
       </section>
 
-      <!-- TAB 5: 狗牌資料 (Dog Tag & Microchip Info) -->
+      <!-- TAB 5: 狗牌資料 (Dog Tag & Profile) -->
       <section id="tab-tag" class="tab-panel hidden space-y-4">
         <div class="shiba-card p-4 space-y-4">
-          <div class="flex items-start justify-between gap-3">
+          <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-3">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F6A654] to-[#D97224] text-white font-black text-2xl flex items-center justify-center shadow-inner shrink-0">
+              <div class="w-13 h-13 rounded-2xl bg-gradient-to-br from-[#F6A654] to-[#D97224] text-white font-black text-2xl flex items-center justify-center shadow-inner shrink-0">
                 🐕
               </div>
               <div>
-                <div class="flex items-center gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   <h2 id="profileName" class="text-lg font-black text-[#4A3728]">CURRY</h2>
-                  <span id="profileGender" class="text-xs font-bold px-2 py-0.5 rounded-md bg-[#EBF5FF] text-[#2B6CB0]">♂ 皇帝陛下</span>
-                  <span id="profileAge" class="text-xs font-bold px-2 py-0.5 rounded-md bg-[#F4EFEA] text-[#7A624E]">2 歲 4 個月</span>
+                  <span id="profileGender" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#EBF5FF] text-[#2B6CB0]">♂ 皇帝陛下</span>
+                  <span id="profileAge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#F4EFEA] text-[#7A624E]">--</span>
                 </div>
                 <p id="profileBreed" class="text-xs text-[#8C705A] mt-0.5">赤柴（Red Shiba Inu）• 護食界資深美食評論家</p>
               </div>
             </div>
             <button type="button" onclick="openProfileModal()"
-              class="text-xs font-bold text-[#6E533E] bg-[#FAF1E6] border border-[#EAD9C8] px-3 py-2 rounded-xl shrink-0 cursor-pointer">
+              class="text-xs font-bold text-[#6E533E] bg-[#FAF1E6] active:bg-[#F2E2CE] border border-[#E5D2BF] px-3 py-2 rounded-xl shrink-0 cursor-pointer">
               ✏️ 編輯
             </button>
           </div>
 
-          <!-- Dog Tag & Microchip Block -->
-          <div class="bg-[#FFF9F2] border border-[#F3DEC7] rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-black text-[#B85D19]">🐕 柴犬狗牌與晶片登記資料</span>
-              <span id="licenseStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
-                🐾 有效中
-              </span>
+          <!-- Dog Tag & Microchip Card -->
+          <div class="bg-[#FFF9F2] border border-[#F3DEC7] rounded-2xl p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-black text-[#B85D19]">🐕 狗牌與晶片登記資料</span>
+              <span id="licenseStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">有效中</span>
             </div>
 
-            <div class="grid grid-cols-1 gap-2.5 text-xs">
-              <div class="bg-white rounded-xl p-3 border border-[#F3E5D8] flex items-center justify-between">
-                <span class="text-[#9A7E68] font-medium">🏷️ 狗牌編號 (License No.)</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-white rounded-xl p-3 border border-[#F3E5D8]">
+                <span class="text-[#9A7E68] block mb-0.5">🏷️ 狗牌編號 (License)</span>
                 <span id="displayLicenseNo" class="font-black text-[#4A3728] text-sm tracking-wide">HK-2025-88412</span>
               </div>
-              <div class="bg-white rounded-xl p-3 border border-[#F3E5D8] flex items-center justify-between">
-                <span class="text-[#9A7E68] font-medium">🔖 晶片號碼 (Microchip ID)</span>
+              <div class="bg-white rounded-xl p-3 border border-[#F3E5D8]">
+                <span class="text-[#9A7E68] block mb-0.5">🔖 晶片號碼 (Microchip)</span>
                 <span id="displayMicrochipNo" class="font-black text-[#4A3728] text-sm tracking-wide">900215004829103</span>
               </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <div class="bg-white rounded-xl p-3 border border-[#F3E5D8]">
-                  <span class="text-[#9A7E68] block text-[11px] mb-0.5">🐾 發牌 / 植入日期</span>
-                  <span id="displayLicenseIssue" class="font-bold text-[#4A3728] text-xs sm:text-sm">2025-05-10</span>
-                </div>
-                <div class="bg-white rounded-xl p-3 border border-[#F3E5D8]">
-                  <span class="text-[#9A7E68] block text-[11px] mb-0.5">🏷️ 狗牌續牌到期日</span>
-                  <span id="displayLicenseExpiry" class="font-bold text-[#4A3728] text-xs sm:text-sm">2028-05-09</span>
-                </div>
+              <div class="bg-white rounded-xl p-3 border border-[#F3E5D8]">
+                <span class="text-[#9A7E68] block mb-0.5">🐾 發牌 / 植入日期</span>
+                <span id="displayLicenseIssue" class="font-bold text-[#4A3728] text-sm">2025-05-10</span>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-[#F3E5D8]">
+                <span class="text-[#9A7E68] block mb-0.5">🏷️ 狗牌續牌到期日</span>
+                <span id="displayLicenseExpiry" class="font-bold text-[#4A3728] text-sm">2028-05-09</span>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <div class="grid grid-cols-2 gap-2 pt-0.5">
               <button type="button" onclick="copyDogTagInfo()"
-                class="shiba-btn-primary py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
-                <span>🏷️</span> 一鍵複製狗牌
+                class="shiba-btn-soft text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer">
+                <span>🏷️</span> 複製狗牌/晶片
               </button>
               <button type="button" onclick="exportLicenseRenewalICS()"
-                class="shiba-btn-soft py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                class="bg-white active:bg-[#FAF1E6] text-[#6E533E] border border-[#E5D2BF] text-xs font-bold py-2.5 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer">
                 <span>📅</span> 續牌日曆提醒
               </button>
             </div>
@@ -417,39 +392,35 @@
 
     </main>
 
-    <!-- ==================== Fixed 5-Tab Bottom Navigation Bar ==================== -->
-    <!-- Exact order requested: 1. 每日紀錄, 2. 定期護理, 3. 體重變化趨勢, 4. 醫療病歷, 5. 狗牌資料 -->
-    <nav aria-label="主要功能選單"
-      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg z-40 bg-[#FFFDF9]/95 backdrop-blur-md border-t border-[#EAD9C8] bottom-nav-safe shadow-[0_-4px_16px_rgba(74,55,40,0.06)]">
-      <div class="grid grid-cols-5 px-1 pt-1.5 pb-1">
+    <!-- ==================== Fixed Bottom 5-Tab Navigation Bar ==================== -->
+    <!-- Order: 1.每日紀錄 2.定期護理 3.體重變化趨勢 4.醫療病歷 5.狗牌資料 -->
+    <nav aria-label="主要功能導覽"
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg z-40 bg-[#FFFDF9]/95 backdrop-blur-md border-t border-[#EEDCC8] px-1.5 pt-1.5 bottom-nav-safe shadow-[0_-4px_16px_rgba(74,55,40,0.06)]">
+      <div class="grid grid-cols-5 gap-0.5 text-[10px]">
         <button type="button" data-tab="daily" onclick="switchTab('daily')"
           class="nav-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[#D97224] bg-[#FFF3E4] font-bold transition cursor-pointer">
-          <span class="text-lg leading-none mb-1">📸</span>
-          <span class="text-[10px] leading-tight tracking-tight">每日紀錄</span>
+          <span class="text-base leading-none mb-1">📸</span>
+          <span class="truncate max-w-full">每日紀錄</span>
         </button>
-
         <button type="button" data-tab="care" onclick="switchTab('care')"
           class="nav-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[#8C705A] hover:bg-[#FFF7EE] font-medium transition cursor-pointer">
-          <span class="text-lg leading-none mb-1">⏰</span>
-          <span class="text-[10px] leading-tight tracking-tight">定期護理</span>
+          <span class="text-base leading-none mb-1">⏰</span>
+          <span class="truncate max-w-full">定期護理</span>
         </button>
-
         <button type="button" data-tab="weight" onclick="switchTab('weight')"
           class="nav-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[#8C705A] hover:bg-[#FFF7EE] font-medium transition cursor-pointer">
-          <span class="text-lg leading-none mb-1">⚖️</span>
-          <span class="text-[10px] leading-tight tracking-tight">體重趨勢</span>
+          <span class="text-base leading-none mb-1">⚖️</span>
+          <span class="truncate max-w-full">體重趨勢</span>
         </button>
-
         <button type="button" data-tab="vet" onclick="switchTab('vet')"
           class="nav-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[#8C705A] hover:bg-[#FFF7EE] font-medium transition cursor-pointer">
-          <span class="text-lg leading-none mb-1">🏥</span>
-          <span class="text-[10px] leading-tight tracking-tight">醫療病歷</span>
+          <span class="text-base leading-none mb-1">🏥</span>
+          <span class="truncate max-w-full">醫療病歷</span>
         </button>
-
         <button type="button" data-tab="tag" onclick="switchTab('tag')"
           class="nav-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[#8C705A] hover:bg-[#FFF7EE] font-medium transition cursor-pointer">
-          <span class="text-lg leading-none mb-1">🐕</span>
-          <span class="text-[10px] leading-tight tracking-tight">狗牌資料</span>
+          <span class="text-base leading-none mb-1">🐕</span>
+          <span class="truncate max-w-full">狗牌資料</span>
         </button>
       </div>
     </nav>
@@ -480,44 +451,40 @@
         </div>
         <div>
           <label for="careNameInput" class="block text-xs font-bold text-[#6E533E] mb-1">項目名稱</label>
-          <input type="text" id="careNameInput" required placeholder="例如：NexGard Spectra 體內外全效"
-            class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+          <input type="text" id="careNameInput" required placeholder="例如：NexGard Spectra 體內外全效" class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label for="careLastDateInput" class="block text-xs font-bold text-[#6E533E] mb-1">上次完成日期</label>
-            <input type="date" id="careLastDateInput" required
-              class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+            <input type="date" id="careLastDateInput" required class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
           </div>
           <div>
             <label for="careIntervalInput" class="block text-xs font-bold text-[#6E533E] mb-1">週期天數（日）</label>
-            <input type="number" id="careIntervalInput" min="1" max="1095" required value="30"
-              class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+            <input type="number" id="careIntervalInput" min="1" max="1095" required value="30" class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
           </div>
         </div>
         <div>
           <label for="careNotesInput" class="block text-xs font-bold text-[#6E533E] mb-1">備註（可選）</label>
-          <input type="text" id="careNotesInput" placeholder="例如：飯後服用、指定美容師..."
-            class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+          <input type="text" id="careNotesInput" placeholder="例如：飯後服用、指定美容師..." class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
         </div>
         <div class="flex items-center justify-between pt-2">
-          <button type="button" id="deleteCareBtn" onclick="deleteCurrentCareItem()" class="hidden text-xs font-bold text-rose-600 py-2 px-2 cursor-pointer">
+          <button type="button" id="deleteCareBtn" onclick="deleteCurrentCareItem()" class="hidden text-xs font-bold text-rose-600 hover:underline cursor-pointer">
             🗑️ 刪除
           </button>
           <div class="flex items-center gap-2 ml-auto">
             <button type="button" onclick="closeModal('careModal')" class="px-4 py-2.5 rounded-xl border border-[#E5D2BF] text-xs font-bold text-[#6E533E] cursor-pointer">取消</button>
-            <button type="submit" class="shiba-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">儲存設定</button>
+            <button type="submit" class="shiba-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">儲存</button>
           </div>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal 2: Edit CURRY Profile & Dog Tag -->
+  <!-- Modal 2: Edit Profile & Dog Tag -->
   <div id="profileModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 border border-[#F0DFCE] shadow-xl space-y-3.5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-black text-[#4A3728]">🐕 編輯大帝檔案與狗牌資料</h3>
+        <h3 class="text-base font-black text-[#4A3728]">編輯 CURRY 檔案與狗牌</h3>
         <button type="button" onclick="closeModal('profileModal')" class="w-8 h-8 rounded-lg text-[#8C705A] hover:bg-[#FAF1E6] font-bold cursor-pointer">✕</button>
       </div>
       <form onsubmit="saveProfile(event)" class="space-y-3">
@@ -533,8 +500,8 @@
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label for="editDogAge" class="block text-xs font-bold text-[#6E533E] mb-1">年齡顯示</label>
-            <input type="text" id="editDogAge" class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+            <label for="editDogAge" class="block text-xs font-bold text-[#6E533E] mb-1">出生日期</label>
+            <input type="date" id="editDogAge" required class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
           </div>
           <div>
             <label for="editDogBreed" class="block text-xs font-bold text-[#6E533E] mb-1">毛色 / 簡介</label>
@@ -678,7 +645,8 @@
       profile: {
         name: 'CURRY',
         gender: '♂ 皇帝陛下',
-        age: '2 歲 4 個月',
+        birthDate: '2025-06-14',
+        age: '',
         breed: '赤柴（Red Shiba Inu）• 護食界資深美食評論家',
         licenseNo: 'HK-2025-88412',
         microchipNo: '900215004829103',
@@ -1362,11 +1330,52 @@
     }
 
     // ================= 5. 狗牌資料 (Dog Tag & Profile) =================
+    function calculateAgeText(birthDateStr, fallbackAgeText = '') {
+      if (!birthDateStr) {
+        return fallbackAgeText || '尚未設定出生日期';
+      }
+      const parts = birthDateStr.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) {
+        return fallbackAgeText || '出生日期格式有誤';
+      }
+      const [by, bm, bd] = parts;
+      const now = new Date();
+      const ty = now.getFullYear();
+      const tm = now.getMonth() + 1;
+      const td = now.getDate();
+
+      let totalMonths = (ty - by) * 12 + (tm - bm);
+      if (td < bd) {
+        totalMonths -= 1;
+      }
+
+      if (totalMonths < 0) {
+        return '尚未出生';
+      }
+      if (totalMonths === 0) {
+        return '剛滿月';
+      }
+
+      const years = Math.floor(totalMonths / 12);
+      const months = totalMonths % 12;
+
+      if (years > 0 && months > 0) {
+        return `${years} 歲 ${months} 個月`;
+      }
+      if (years > 0) {
+        return `${years} 歲`;
+      }
+      return `${months} 個月`;
+    }
+
     function renderProfile() {
       const p = appData.profile;
+      const computedAge = calculateAgeText(p.birthDate, p.age);
+      p.age = computedAge;
+
       document.getElementById('profileName').textContent = p.name;
       document.getElementById('profileGender').textContent = p.gender;
-      document.getElementById('profileAge').textContent = p.age;
+      document.getElementById('profileAge').textContent = computedAge;
       document.getElementById('profileBreed').textContent = p.breed;
 
       document.getElementById('displayLicenseNo').textContent = p.licenseNo || '未填寫';
@@ -1394,7 +1403,7 @@
       const p = appData.profile;
       document.getElementById('editDogName').value = p.name;
       document.getElementById('editDogGender').value = p.gender;
-      document.getElementById('editDogAge').value = p.age;
+      document.getElementById('editDogAge').value = p.birthDate || '2025-06-14';
       document.getElementById('editDogBreed').value = p.breed;
       document.getElementById('editLicenseNo').value = p.licenseNo || '';
       document.getElementById('editMicrochipNo').value = p.microchipNo || '';
@@ -1405,10 +1414,12 @@
 
     function saveProfile(e) {
       e.preventDefault();
+      const birthDate = document.getElementById('editDogAge').value;
       appData.profile = {
         name: document.getElementById('editDogName').value.trim(),
         gender: document.getElementById('editDogGender').value.trim(),
-        age: document.getElementById('editDogAge').value.trim(),
+        birthDate,
+        age: calculateAgeText(birthDate),
         breed: document.getElementById('editDogBreed').value.trim(),
         licenseNo: document.getElementById('editLicenseNo').value.trim(),
         microchipNo: document.getElementById('editMicrochipNo').value.trim(),
@@ -1586,15 +1597,26 @@
 
     // ================= Initialization =================
     function initAll() {
-      document.getElementById('weightDateInput').value = getTodayStr();
-      renderProfile();
-      renderCareCards();
-      selectDailyDate(selectedDailyDate);
-      renderVetVisits();
-      switchTab(appData.activeTab || 'daily');
+      try {
+        const weightDateInput = document.getElementById('weightDateInput');
+        if (weightDateInput) {
+          weightDateInput.value = getTodayStr();
+        }
+        renderProfile();
+        renderCareCards();
+        selectDailyDate(selectedDailyDate);
+        renderVetVisits();
+        switchTab(appData.activeTab || 'daily');
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
     }
 
-    window.addEventListener('DOMContentLoaded', initAll);
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initAll);
+    } else {
+      initAll();
+    }
   </script>
 </body>
 </html>
