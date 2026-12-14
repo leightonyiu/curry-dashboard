@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>CURRY 柴犬大帝 • 御用健康手帖</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Chart.js for weight trend line chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Load Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configure warm Japanese Shiba cream & orange palette
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            shiba: {
+              cream: '#FDF8F2',
+              card: '#FFFFFF',
+              sand: '#FFF3E4',
+              sandHover: '#FFE7CC',
+              border: '#F0DFCE',
+              orange: '#E88D38',
+              orangeDark: '#D97224',
+              brown: '#4A3728',
+              brownMid: '#6E533E',
+              brownLight: '#8C705A',
+              muted: '#9A7E68',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base styling & iOS input zoom prevention (16px minimum on form fields) */
+    html, body {
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      background-color: #FDF8F2;
+      color: #4A3728;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+    .shiba-card {
+      background: #FFFFFF;
+      border: 1.5px solid #F3E5D8;
+      border-radius: 1.25rem;
+      box-shadow: 0 6px 18px rgba(180, 120, 70, 0.06);
+    }
+    .shiba-btn-primary {
+      background: linear-gradient(135deg, #E88D38 0%, #D97224 100%);
+      color: #FFFFFF;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .shiba-btn-primary:active {
+      transform: scale(0.97);
+      filter: brightness(0.96);
+    }
+    .shiba-btn-soft {
+      background-color: #FFF3E4;
+      color: #B85D19;
+      border: 1px solid #F7D9B9;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    .shiba-btn-soft:active {
+      transform: scale(0.97);
+      background-color: #FFE7CC;
+    }
+    .calendar-cell {
+      aspect-ratio: 1 / 1.08;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .calendar-cell:active {
+      transform: scale(0.96);
+    }
+    .calendar-cell-selected {
+      border: 2px solid #D97224 !important;
+      background-color: #FFF2E2 !important;
+      box-shadow: 0 4px 12px rgba(217, 114, 36, 0.16);
+    }
+    .bottom-nav-safe {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E2C6AE;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+  <!-- iPhone-friendly centered mobile container -->
+  <div class="w-full max-w-lg min-h-screen flex flex-col bg-[#FDF8F2] shadow-xl relative pb-24">
+
+    <!-- ==================== Sticky Top Header ==================== -->
+    <header class="sticky top-0 z-30 bg-[#FDF8F2]/95 backdrop-blur-md border-b border-[#F0DFCE] px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Cute Shiba SVG Avatar -->
+          <div class="w-11 h-11 rounded-2xl bg-[#FFE9D2] border border-[#F5CCA6] flex items-center justify-center shadow-xs shrink-0">
+            <svg viewBox="0 0 100 100" class="w-9 h-9">
+              <polygon points="18,42 26,12 46,30" fill="#D97A2B"/>
+              <polygon points="23,38 28,19 41,31" fill="#FAD4B4"/>
+              <polygon points="82,42 74,12 54,30" fill="#D97A2B"/>
+              <polygon points="77,38 72,19 59,31" fill="#FAD4B4"/>
+              <ellipse cx="50" cy="56" rx="34" ry="30" fill="#E68A38"/>
+              <path d="M18,58 C24,48 38,52 50,58 C62,52 76,48 82,58 C82,76 66,86 50,86 C34,86 18,76 18,58 Z" fill="#FFFDF9"/>
+              <circle cx="36" cy="44" r="3" fill="#FFFDF9"/>
+              <circle cx="64" cy="44" r="3" fill="#FFFDF9"/>
+              <circle cx="36" cy="51" r="4" fill="#3B271A"/>
+              <circle cx="37.2" cy="49.8" r="1.2" fill="#FFFFFF"/>
+              <circle cx="64" cy="51" r="4" fill="#3B271A"/>
+              <circle cx="65.2" cy="49.8" r="1.2" fill="#FFFFFF"/>
+              <ellipse cx="50" cy="61" rx="5.5" ry="4" fill="#3B271A"/>
+              <path d="M43,68 Q50,74 57,68" fill="none" stroke="#3B271A" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="28" cy="62" r="4.5" fill="#F9B4A8" opacity="0.55"/>
+              <circle cx="72" cy="62" r="4.5" fill="#F9B4A8" opacity="0.55"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base font-black tracking-tight text-[#4A3728] truncate">CURRY 柴犬大帝 • 御用健康手帖</h1>
+            <p id="headerSubStatus" class="text-[11px] text-[#8C705A] truncate">本汪御准 🐾 • 每日起居與健康管家</p>
+          </div>
+        </div>
+
+        <!-- Quick utility buttons -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="exportAllICS()" title="匯出全部提醒 (.ics)"
+            class="shiba-btn-soft text-xs font-bold px-2.5 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
+            <span>📅</span>
+            <span class="hidden xs:inline">匯出</span>
+          </button>
+          <button type="button" onclick="openBackupModal()" title="備份 / 還原"
+            class="bg-white active:bg-[#FAF1E6] text-[#6E533E] border border-[#E7D4C0] text-xs font-bold px-2.5 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
+            <span>💾</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== Tab Views Container ==================== -->
+    <main class="flex-1 px-4 pt-4 space-y-4">
+
+      <!-- TAB 1: 每日紀錄 (Daily Journal: Monthly Calendar + 1 Photo + Note Session) -->
+      <section id="tab-daily" class="tab-panel space-y-4">
+        <!-- Compact Monthly Calendar -->
+        <div class="shiba-card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="changeCalendarMonth(-1)"
+                class="w-9 h-9 rounded-xl border border-[#EAD9C8] bg-[#FFFDF9] active:bg-[#FFF3E4] font-bold text-[#6E533E] flex items-center justify-center cursor-pointer">
+                ◀
+              </button>
+              <h2 id="calendarMonthLabel" class="text-base font-black text-[#4A3728] min-w-[116px] text-center">
+                2026 年 12 月
+              </h2>
+              <button type="button" onclick="changeCalendarMonth(1)"
+                class="w-9 h-9 rounded-xl border border-[#EAD9C8] bg-[#FFFDF9] active:bg-[#FFF3E4] font-bold text-[#6E533E] flex items-center justify-center cursor-pointer">
+                ▶
+              </button>
+            </div>
+            <button type="button" onclick="jumpToToday()"
+              class="shiba-btn-soft text-xs font-bold px-3 py-2 rounded-xl cursor-pointer">
+              今日
+            </button>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-[#9A7E68] mb-1.5">
+            <div class="text-rose-500">日</div>
+            <div>一</div>
+            <div>二</div>
+            <div>三</div>
+            <div>四</div>
+            <div>五</div>
+            <div class="text-amber-600">六</div>
+          </div>
+
+          <div id="calendarGrid" class="grid grid-cols-7 gap-1">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Selected Day Editor: 1 Photo + Note Session -->
+        <div class="shiba-card p-4 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#F3E5D8] pb-2.5">
+            <div>
+              <span class="text-[11px] font-bold text-[#B85D19] block">每日起居注</span>
+              <h3 id="selectedDateHeading" class="text-base font-black text-[#4A3728]">2026-12-14</h3>
+            </div>
+            <span id="dailySavedBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#F4EFEA] text-[#8C705A]">
+              尚未有紀錄
+            </span>
+          </div>
+
+          <!-- Daily 1 Photo Uploader -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-bold text-[#6E533E]">📷 每日一張相（自動壓縮）</label>
+              <div class="flex items-center gap-2.5">
+                <button type="button" onclick="triggerDailyPhotoInput()" class="text-xs font-bold text-[#D97224] cursor-pointer">
+                  更換相片
+                </button>
+                <button type="button" id="removeDailyPhotoBtn" onclick="removeDailyPhoto()" class="hidden text-xs font-bold text-rose-500 cursor-pointer">
+                  移除
+                </button>
+              </div>
+            </div>
+
+            <input type="file" id="dailyPhotoInput" accept="image/*" class="hidden" onchange="handleDailyPhotoUpload(event)" />
+
+            <div id="dailyPhotoDropzone" onclick="triggerDailyPhotoInput()"
+              class="relative w-full h-52 rounded-2xl border-2 border-dashed border-[#E6C9AE] bg-[#FFF9F2] active:bg-[#FFF3E4] cursor-pointer flex flex-col items-center justify-center overflow-hidden transition">
+              <div id="dailyPhotoPlaceholder" class="text-center p-4">
+                <div class="text-3xl mb-1">🐕📸</div>
+                <p class="text-xs font-bold text-[#6E533E]">點擊拍攝或上傳 CURRY 今日萌照</p>
+                <p class="text-[11px] text-[#9A7E68] mt-0.5">每日精選 1 張，自動壓縮保存於本機</p>
+              </div>
+              <img id="dailyPhotoPreview" src="" alt="CURRY Daily Photo" class="hidden w-full h-full object-cover" />
+              <button type="button" id="zoomDailyPhotoBtn" onclick="event.stopPropagation(); previewCurrentDailyPhoto()"
+                class="hidden absolute bottom-2.5 right-2.5 bg-black/65 text-white text-xs font-bold px-3 py-1.5 rounded-xl cursor-pointer">
+                🔍 放大
+              </button>
+            </div>
+          </div>
+
+          <!-- Note Session -->
+          <div>
+            <label for="dailyNoteInput" class="block text-xs font-bold text-[#6E533E] mb-1.5">
+              📝 Note Session（生活筆記）
+            </label>
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <button type="button" onclick="appendMoodTag('食慾極佳 🍖')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#FFF3E4] text-[#B85D19] active:bg-[#FFE4C4] cursor-pointer">+ 食慾極佳 🍖</button>
+              <button type="button" onclick="appendMoodTag('便便靚仔 💩')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#FFF3E4] text-[#B85D19] active:bg-[#FFE4C4] cursor-pointer">+ 便便靚仔 💩</button>
+              <button type="button" onclick="appendMoodTag('散步放電 🐕')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#FFF3E4] text-[#B85D19] active:bg-[#FFE4C4] cursor-pointer">+ 散步放電 🐕</button>
+              <button type="button" onclick="appendMoodTag('風乾肉乾 🍗')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#FFF3E4] text-[#B85D19] active:bg-[#FFE4C4] cursor-pointer">+ 風乾肉乾 🍗</button>
+              <button type="button" onclick="appendMoodTag('護食傾向 ⚠️')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 active:bg-rose-100 cursor-pointer">+ 護食傾向 ⚠️</button>
+            </div>
+            <textarea id="dailyNoteInput" rows="3" placeholder="記錄今日食量、散步路線、訓練表現或可愛瞬間..."
+              class="w-full rounded-xl border border-[#E5D2BF] bg-[#FFFDF9] px-3.5 py-2.5 focus:outline-none focus:border-[#E88D38]"></textarea>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button type="button" onclick="clearDailyEntry()" class="text-xs font-bold text-[#9A7E68] active:text-rose-600 px-2 py-2.5 cursor-pointer">
+              清空當日
+            </button>
+            <button type="button" onclick="saveDailyEntry()" class="shiba-btn-primary text-sm font-bold px-5 py-3 rounded-xl shadow-sm flex items-center gap-1.5 cursor-pointer">
+              <span>💾</span> 儲存今日紀錄
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 定期護理 (Recurring Care Countdown Cards) -->
+      <section id="tab-care" class="tab-panel hidden space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-black text-[#4A3728]">⏰ 御用定期護理倒數</h2>
+            <p class="text-xs text-[#8C705A]">杜蟲藥、心絲蟲、沖涼與疫苗提醒</p>
+          </div>
+          <button type="button" onclick="openCareModal()" class="shiba-btn-primary text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-sm cursor-pointer">
+            ＋ 新增項目
+          </button>
+        </div>
+
+        <div id="careCardsGrid" class="space-y-3">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- TAB 3: 體重變化趨勢 (Weight Trend Line Chart) -->
+      <section id="tab-weight" class="tab-panel hidden space-y-4">
+        <!-- Latest weight summary banner -->
+        <div class="shiba-card p-4 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-[#8C705A]">最近體重紀錄</span>
+            <div class="flex items-baseline gap-1.5 mt-0.5">
+              <span id="latestWeightDisplay" class="text-3xl font-black text-[#D97224]">--</span>
+              <span class="text-sm font-bold text-[#8C705A]">kg</span>
+            </div>
+            <p id="weightDiffDisplay" class="text-xs text-[#9A7E68] mt-0.5">尚未有足夠紀錄</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-[#FFF3E4] flex items-center justify-center text-2xl">
+            ⚖️
+          </div>
+        </div>
+
+        <!-- Quick weight input form -->
+        <form onsubmit="addWeightRecord(event)" class="shiba-card p-4 space-y-3">
+          <h3 class="text-xs font-black text-[#6E533E]">記錄新體重</h3>
+          <div class="grid grid-cols-12 gap-2">
+            <input type="date" id="weightDateInput" required
+              class="col-span-6 rounded-xl border border-[#E5D2BF] bg-[#FFFDF9] px-3 py-2.5 font-medium" />
+            <input type="number" id="weightValInput" step="0.05" min="1" max="40" placeholder="kg (如 10.8)" required
+              class="col-span-6 rounded-xl border border-[#E5D2BF] bg-[#FFFDF9] px-3 py-2.5 font-bold" />
+          </div>
+          <button type="submit" class="w-full shiba-btn-primary py-3 rounded-xl text-sm font-bold shadow-sm cursor-pointer">
+            ＋ 新增體重紀錄
+          </button>
+        </form>
+
+        <!-- Chart.js Line Chart -->
+        <div class="shiba-card p-4">
+          <h3 class="text-xs font-black text-[#6E533E] mb-3">體重變化折線圖</h3>
+          <div class="relative h-56 w-full">
+            <canvas id="weightChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Weight history list -->
+        <div class="shiba-card p-4">
+          <h3 class="text-xs font-black text-[#6E533E] mb-2.5">體重歷史明細</h3>
+          <div id="weightHistoryList" class="space-y-2 max-h-56 overflow-y-auto">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: 醫療病歷 (Vet Visit Logs & Compressed Receipts) -->
+      <section id="tab-vet" class="tab-panel hidden space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-black text-[#4A3728]">🏥 太醫院看診與單據</h2>
+            <p class="text-xs text-[#8C705A]">保存診所病歷、處方醫囑及收據照片</p>
+          </div>
+          <button type="button" onclick="openVetModal()" class="shiba-btn-primary text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-sm cursor-pointer">
+            ＋ 新增看診
+          </button>
+        </div>
+
+        <div id="vetListContainer" class="space-y-3">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- TAB 5: 狗牌資料 (Dog Tag & Microchip Info) -->
+      <section id="tab-tag" class="tab-panel hidden space-y-4">
+        <div class="shiba-card p-4 space-y-4">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F6A654] to-[#D97224] text-white font-black text-2xl flex items-center justify-center shadow-inner shrink-0">
+                🐕
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 id="profileName" class="text-lg font-black text-[#4A3728]">CURRY</h2>
+                  <span id="profileGender" class="text-xs font-bold px-2 py-0.5 rounded-md bg-[#EBF5FF] text-[#2B6CB0]">♂ 皇帝陛下</span>
+                  <span id="profileAge" class="text-xs font-bold px-2 py-0.5 rounded-md bg-[#F4EFEA] text-[#7A624E]">2 歲 4 個月</span>
+                </div>
+                <p id="profileBreed" class="text-xs text-[#8C705A] mt-0.5">赤柴（Red Shiba Inu）• 護食界資深美食評論家</p>
+              </div>
+            </div>
+            <button type="button" onclick="openProfileModal()"
+              class="text-xs font-bold text-[#6E533E] bg-[#FAF1E6] border border-[#EAD9C8] px-3 py-2 rounded-xl shrink-0 cursor-pointer">
+              ✏️ 編輯
+            </button>
+          </div>
+
+          <!-- Dog Tag & Microchip Block -->
+          <div class="bg-[#FFF9F2] border border-[#F3DEC7] rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-[#B85D19]">🐕 柴犬狗牌與晶片登記資料</span>
+              <span id="licenseStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                🐾 有效中
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5 text-xs">
+              <div class="bg-white rounded-xl p-3 border border-[#F3E5D8] flex items-center justify-between">
+                <span class="text-[#9A7E68] font-medium">🏷️ 狗牌編號 (License No.)</span>
+                <span id="displayLicenseNo" class="font-black text-[#4A3728] text-sm tracking-wide">HK-2025-88412</span>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-[#F3E5D8] flex items-center justify-between">
+                <span class="text-[#9A7E68] font-medium">🔖 晶片號碼 (Microchip ID)</span>
+                <span id="displayMicrochipNo" class="font-black text-[#4A3728] text-sm tracking-wide">900215004829103</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="bg-white rounded-xl p-3 border border-[#F3E5D8]">
+                  <span class="text-[#9A7E68] block text-[11px] mb-0.5">🐾 發牌 / 植入日期</span>
+                  <span id="displayLicenseIssue" class="font-bold text-[#4A3728] text-xs sm:text-sm">2025-05-10</span>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-[#F3E5D8]">
+                  <span class="text-[#9A7E68] block text-[11px] mb-0.5">🏷️ 狗牌續牌到期日</span>
+                  <span id="displayLicenseExpiry" class="font-bold text-[#4A3728] text-xs sm:text-sm">2028-05-09</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button type="button" onclick="copyDogTagInfo()"
+                class="shiba-btn-primary py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                <span>🏷️</span> 一鍵複製狗牌
+              </button>
+              <button type="button" onclick="exportLicenseRenewalICS()"
+                class="shiba-btn-soft py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                <span>📅</span> 續牌日曆提醒
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== Fixed 5-Tab Bottom Navigation Bar ==================== -->
+    <!-- Exact order requested: 1. 每日紀錄, 2. 定期護理, 3. 體重變化趨勢, 4. 醫療病歷, 5. 狗牌資料 -->
+    <nav aria-label="主要功能選單"
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg z-40 bg-[#FFFDF9]/95 backdrop-blur-md border-t border-[#EAD9C8] bottom-nav-safe shadow-[0_-4px_16px_rgba(74,55,40,0.06)]">
+      <div class="grid grid-cols-5 px-1 pt-1.5 pb-1">
+        <button type="button" data-tab="daily" onclick="switchTab('daily')"
+          class="nav-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[#D97224] bg-[#FFF3E4] font-bold transition cursor-pointer">
+          <span class="text-lg leading-none mb-1">📸</span>
+          <span class="text-[10px] leading-tight tracking-tight">每日紀錄</span>
+        </button>
+
+        <button type="button" data-tab="care" onclick="switchTab('care')"
+          class="nav-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[#8C705A] hover:bg-[#FFF7EE] font-medium transition cursor-pointer">
+          <span class="text-lg leading-none mb-1">⏰</span>
+          <span class="text-[10px] leading-tight tracking-tight">定期護理</span>
+        </button>
+
+        <button type="button" data-tab="weight" onclick="switchTab('weight')"
+          class="nav-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[#8C705A] hover:bg-[#FFF7EE] font-medium transition cursor-pointer">
+          <span class="text-lg leading-none mb-1">⚖️</span>
+          <span class="text-[10px] leading-tight tracking-tight">體重趨勢</span>
+        </button>
+
+        <button type="button" data-tab="vet" onclick="switchTab('vet')"
+          class="nav-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[#8C705A] hover:bg-[#FFF7EE] font-medium transition cursor-pointer">
+          <span class="text-lg leading-none mb-1">🏥</span>
+          <span class="text-[10px] leading-tight tracking-tight">醫療病歷</span>
+        </button>
+
+        <button type="button" data-tab="tag" onclick="switchTab('tag')"
+          class="nav-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[#8C705A] hover:bg-[#FFF7EE] font-medium transition cursor-pointer">
+          <span class="text-lg leading-none mb-1">🐕</span>
+          <span class="text-[10px] leading-tight tracking-tight">狗牌資料</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ==================== Modals ==================== -->
+
+  <!-- Modal 1: Add / Edit Care Item -->
+  <div id="careModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 border border-[#F0DFCE] shadow-xl space-y-3.5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="careModalTitle" class="text-base font-black text-[#4A3728]">新增定期護理項目</h3>
+        <button type="button" onclick="closeModal('careModal')" class="w-8 h-8 rounded-lg text-[#8C705A] hover:bg-[#FAF1E6] font-bold cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="saveCareItem(event)" class="space-y-3">
+        <input type="hidden" id="careEditId" />
+        <div>
+          <label for="careCategoryInput" class="block text-xs font-bold text-[#6E533E] mb-1">護理分類</label>
+          <select id="careCategoryInput" class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5 bg-[#FFFDF9]">
+            <option value="杜蟲藥">💊 杜蟲藥</option>
+            <option value="心絲蟲">❤️ 心絲蟲預防</option>
+            <option value="沖涼">🛁 沖涼美容</option>
+            <option value="剪指甲">✂️ 剪指甲 / 剃腳底毛</option>
+            <option value="疫苗">💉 年度疫苗 / 狂犬病針</option>
+            <option value="其他">🐾 其他日常護理</option>
+          </select>
+        </div>
+        <div>
+          <label for="careNameInput" class="block text-xs font-bold text-[#6E533E] mb-1">項目名稱</label>
+          <input type="text" id="careNameInput" required placeholder="例如：NexGard Spectra 體內外全效"
+            class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="careLastDateInput" class="block text-xs font-bold text-[#6E533E] mb-1">上次完成日期</label>
+            <input type="date" id="careLastDateInput" required
+              class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+          </div>
+          <div>
+            <label for="careIntervalInput" class="block text-xs font-bold text-[#6E533E] mb-1">週期天數（日）</label>
+            <input type="number" id="careIntervalInput" min="1" max="1095" required value="30"
+              class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+          </div>
+        </div>
+        <div>
+          <label for="careNotesInput" class="block text-xs font-bold text-[#6E533E] mb-1">備註（可選）</label>
+          <input type="text" id="careNotesInput" placeholder="例如：飯後服用、指定美容師..."
+            class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+        </div>
+        <div class="flex items-center justify-between pt-2">
+          <button type="button" id="deleteCareBtn" onclick="deleteCurrentCareItem()" class="hidden text-xs font-bold text-rose-600 py-2 px-2 cursor-pointer">
+            🗑️ 刪除
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeModal('careModal')" class="px-4 py-2.5 rounded-xl border border-[#E5D2BF] text-xs font-bold text-[#6E533E] cursor-pointer">取消</button>
+            <button type="submit" class="shiba-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">儲存設定</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Edit CURRY Profile & Dog Tag -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 border border-[#F0DFCE] shadow-xl space-y-3.5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-[#4A3728]">🐕 編輯大帝檔案與狗牌資料</h3>
+        <button type="button" onclick="closeModal('profileModal')" class="w-8 h-8 rounded-lg text-[#8C705A] hover:bg-[#FAF1E6] font-bold cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="saveProfile(event)" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="editDogName" class="block text-xs font-bold text-[#6E533E] mb-1">狗狗名稱</label>
+            <input type="text" id="editDogName" required class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+          </div>
+          <div>
+            <label for="editDogGender" class="block text-xs font-bold text-[#6E533E] mb-1">稱號 / 性別</label>
+            <input type="text" id="editDogGender" class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="editDogAge" class="block text-xs font-bold text-[#6E533E] mb-1">年齡顯示</label>
+            <input type="text" id="editDogAge" class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+          </div>
+          <div>
+            <label for="editDogBreed" class="block text-xs font-bold text-[#6E533E] mb-1">毛色 / 簡介</label>
+            <input type="text" id="editDogBreed" class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+          </div>
+        </div>
+
+        <hr class="border-[#F3E5D8]" />
+        <p class="text-xs font-black text-[#B85D19]">🏷️🔖 狗牌與晶片登記資料</p>
+
+        <div>
+          <label for="editLicenseNo" class="block text-xs font-bold text-[#6E533E] mb-1">🏷️ 狗牌編號 (License)</label>
+          <input type="text" id="editLicenseNo" placeholder="例如：HK-2025-88412" class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+        </div>
+        <div>
+          <label for="editMicrochipNo" class="block text-xs font-bold text-[#6E533E] mb-1">🔖 晶片號碼 (Microchip)</label>
+          <input type="text" id="editMicrochipNo" placeholder="15 位晶片號碼" class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="editLicenseIssue" class="block text-xs font-bold text-[#6E533E] mb-1">🐾 發牌 / 植入日期</label>
+            <input type="date" id="editLicenseIssue" class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+          </div>
+          <div>
+            <label for="editLicenseExpiry" class="block text-xs font-bold text-[#6E533E] mb-1">🏷️ 狗牌續牌到期日</label>
+            <input type="date" id="editLicenseExpiry" class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('profileModal')" class="px-4 py-2.5 rounded-xl border border-[#E5D2BF] text-xs font-bold text-[#6E533E] cursor-pointer">取消</button>
+          <button type="submit" class="shiba-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">儲存檔案</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Add Vet Visit -->
+  <div id="vetModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 border border-[#F0DFCE] shadow-xl space-y-3.5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-[#4A3728]">新增太醫院看診紀錄</h3>
+        <button type="button" onclick="closeModal('vetModal')" class="w-8 h-8 rounded-lg text-[#8C705A] hover:bg-[#FAF1E6] font-bold cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="saveVetVisit(event)" class="space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="vetDateInput" class="block text-xs font-bold text-[#6E533E] mb-1">看診日期</label>
+            <input type="date" id="vetDateInput" required class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+          </div>
+          <div>
+            <label for="vetClinicInput" class="block text-xs font-bold text-[#6E533E] mb-1">動物診所名稱</label>
+            <input type="text" id="vetClinicInput" required placeholder="診所名稱" class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+          </div>
+        </div>
+        <div>
+          <label for="vetDiagnosisInput" class="block text-xs font-bold text-[#6E533E] mb-1">症狀 / 診斷結果</label>
+          <input type="text" id="vetDiagnosisInput" required placeholder="例如：年度健康檢查、皮膚輕微敏感" class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5" />
+        </div>
+        <div>
+          <label for="vetMedsInput" class="block text-xs font-bold text-[#6E533E] mb-1">處方藥物 / 醫囑</label>
+          <textarea id="vetMedsInput" rows="2" placeholder="記錄藥名、劑量或覆診建議..." class="w-full rounded-xl border border-[#E5D2BF] px-3 py-2.5"></textarea>
+        </div>
+        <div>
+          <label for="vetReceiptInput" class="block text-xs font-bold text-[#6E533E] mb-1">上傳醫療單據 / 藥袋相片（自動壓縮）</label>
+          <input type="file" id="vetReceiptInput" accept="image/*" onchange="handleVetPhotoSelect(event)" class="w-full text-xs text-[#6E533E]" />
+          <img id="vetReceiptPreview" src="" alt="Receipt Preview" class="hidden mt-2 h-32 rounded-xl object-cover border border-[#E5D2BF]" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('vetModal')" class="px-4 py-2.5 rounded-xl border border-[#E5D2BF] text-xs font-bold text-[#6E533E] cursor-pointer">取消</button>
+          <button type="submit" class="shiba-btn-primary px-5 py-2.5 rounded-xl text-xs font-bold cursor-pointer">儲存病歷</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: JSON Backup & Restore -->
+  <div id="backupModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 border border-[#F0DFCE] shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-[#4A3728]">備份與還原 (.json)</h3>
+        <button type="button" onclick="closeModal('backupModal')" class="w-8 h-8 rounded-lg text-[#8C705A] hover:bg-[#FAF1E6] font-bold cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-[#6E533E] leading-relaxed">
+        所有資料均儲存於本機瀏覽器（localStorage）。你可以下載 JSON 備份檔傳送到其他裝置還原同步。
+      </p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="exportBackupJSON()" class="shiba-btn-primary py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+          <span>⬇️</span> 下載備份
+        </button>
+        <label class="shiba-btn-soft py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+          <span>⬆️</span> 匯入還原
+          <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Image Lightbox -->
+  <div id="imageLightbox" onclick="closeModal('imageLightbox')" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 cursor-zoom-out">
+    <img id="lightboxImg" src="" alt="Full View" class="max-h-[86vh] max-w-[94vw] rounded-2xl shadow-2xl border-2 border-white/20" />
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" role="status" aria-live="polite"
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden bg-[#4A3728] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'curry_shiba_dashboard_iphone_v1';
+
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDays(dateStr, days) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + Number(days));
+      const ry = dt.getFullYear();
+      const rm = String(dt.getMonth() + 1).padStart(2, '0');
+      const rd = String(dt.getDate()).padStart(2, '0');
+      return `${ry}-${rm}-${rd}`;
+    }
+
+    function diffDaysFromToday(targetDateStr) {
+      if (!targetDateStr) return 9999;
+      const [ty, tm, td] = getTodayStr().split('-').map(Number);
+      const [dy, dm, dd] = targetDateStr.split('-').map(Number);
+      const today = new Date(ty, tm - 1, td);
+      const target = new Date(dy, dm - 1, dd);
+      return Math.round((target - today) / (1000 * 60 * 60 * 24));
+    }
+
+    const defaultData = {
+      activeTab: 'daily',
+      profile: {
+        name: 'CURRY',
+        gender: '♂ 皇帝陛下',
+        age: '2 歲 4 個月',
+        breed: '赤柴（Red Shiba Inu）• 護食界資深美食評論家',
+        licenseNo: 'HK-2025-88412',
+        microchipNo: '900215004829103',
+        licenseIssue: '2025-05-10',
+        licenseExpiry: '2028-05-09'
+      },
+      careItems: [
+        {
+          id: 'care_1',
+          category: '杜蟲藥',
+          name: 'NexGard Spectra 體內外全效',
+          lastDate: addDays(getTodayStr(), -27),
+          intervalDays: 30,
+          notes: '每月一次，飯後餵食'
+        },
+        {
+          id: 'care_2',
+          category: '心絲蟲',
+          name: 'Heartgard 犬心寶肉粒',
+          lastDate: addDays(getTodayStr(), -15),
+          intervalDays: 30,
+          notes: '需咬碎吞服'
+        },
+        {
+          id: 'care_3',
+          category: '沖涼',
+          name: '香噴噴居家泡泡浴 + 吹毛',
+          lastDate: addDays(getTodayStr(), -10),
+          intervalDays: 14,
+          notes: '注意吹乾底毛與腳掌'
+        },
+        {
+          id: 'care_4',
+          category: '疫苗',
+          name: 'DHPPiL 五合一年度加強針',
+          lastDate: addDays(getTodayStr(), -295),
+          intervalDays: 365,
+          notes: '連同年度健康檢查'
+        }
+      ],
+      weights: [
+        { id: 'w_1', date: addDays(getTodayStr(), -90), weight: 10.35 },
+        { id: 'w_2', date: addDays(getTodayStr(), -60), weight: 10.60 },
+        { id: 'w_3', date: addDays(getTodayStr(), -30), weight: 10.50 },
+        { id: 'w_4', date: getTodayStr(), weight: 10.45 }
+      ],
+      vetVisits: [
+        {
+          id: 'vet_1',
+          date: addDays(getTodayStr(), -45),
+          clinic: '南區寵物綜合獸醫診所',
+          diagnosis: '例行身體檢查 & 皮膚狀態評估',
+          meds: '醫生讚肌肉結實、毛色亮麗，繼續保持魚油與日常運動即可。',
+          receiptPhoto: ''
+        }
+      ],
+      dailyLogs: {
+        [getTodayStr()]: {
+          photo: '',
+          note: '食慾極佳 🍖 散步放電 🐕 今日散步好開心，返屋企食咗風乾肉乾 🍗！'
+        }
+      }
+    };
+
+    let appData = loadData();
+    let weightChartInstance = null;
+    let currentCalYear = new Date().getFullYear();
+    let currentCalMonth = new Date().getMonth();
+    let selectedDailyDate = getTodayStr();
+    let tempDailyPhotoBase64 = '';
+    let tempVetPhotoBase64 = '';
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultData));
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultData,
+          ...parsed,
+          profile: { ...defaultData.profile, ...(parsed.profile || {}) },
+          dailyLogs: parsed.dailyLogs || {}
+        };
+      } catch (err) {
+        console.error('Failed to load saved data:', err);
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (err) {
+        showToast('⚠️ 儲存空間已滿，請下載備份並清理舊相片');
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('imageLightbox').classList.remove('hidden');
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[m]));
+    }
+
+    // Compress uploaded images to keep localStorage lightweight
+    function compressImageFile(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ================= Bottom 5-Tab Switcher =================
+    function switchTab(tabName) {
+      const validTabs = ['daily', 'care', 'weight', 'vet', 'tag'];
+      const targetTab = validTabs.includes(tabName) ? tabName : 'daily';
+      appData.activeTab = targetTab;
+      saveData();
+
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `tab-${targetTab}`);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === targetTab;
+        if (isActive) {
+          btn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[#D97224] bg-[#FFF3E4] font-bold transition cursor-pointer';
+        } else {
+          btn.className = 'nav-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-[#8C705A] hover:bg-[#FFF7EE] font-medium transition cursor-pointer';
+        }
+      });
+
+      if (targetTab === 'weight') {
+        renderWeights();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ================= 1. 每日紀錄 (Daily Journal) =================
+    function renderCalendar() {
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = '';
+      document.getElementById('calendarMonthLabel').textContent = `${currentCalYear} 年 ${currentCalMonth + 1} 月`;
+
+      const firstDay = new Date(currentCalYear, currentCalMonth, 1).getDay();
+      const daysInMonth = new Date(currentCalYear, currentCalMonth + 1, 0).getDate();
+      const todayStr = getTodayStr();
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'calendar-cell rounded-xl bg-[#FAF5EF]/50';
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${currentCalYear}-${String(currentCalMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const entry = appData.dailyLogs[dateStr];
+        const isSelected = dateStr === selectedDailyDate;
+        const isToday = dateStr === todayStr;
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.onclick = () => selectDailyDate(dateStr);
+        cell.className = `calendar-cell relative rounded-xl border border-[#EFE0D0] bg-white p-1 flex flex-col justify-between items-start overflow-hidden text-left cursor-pointer ${isSelected ? 'calendar-cell-selected' : ''}`;
+
+        const bgThumb = entry && entry.photo
+          ? `<img src="${entry.photo}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none" />`
+          : '';
+
+        const badgeRow = `
+          <div class="relative z-10 flex items-center gap-0.5 mt-auto self-end text-[10px]">
+            ${entry && entry.photo ? '<span>📷</span>' : ''}
+            ${entry && entry.note ? '<span>📝</span>' : ''}
+          </div>
+        `;
+
+        cell.innerHTML = `
+          ${bgThumb}
+          <span class="relative z-10 text-xs font-black px-1.5 py-0.5 rounded-md ${isToday ? 'bg-[#D97224] text-white' : 'text-[#4A3728]'}">${d}</span>
+          ${badgeRow}
+        `;
+        grid.appendChild(cell);
+      }
+    }
+
+    function changeCalendarMonth(delta) {
+      currentCalMonth += delta;
+      if (currentCalMonth < 0) {
+        currentCalMonth = 11;
+        currentCalYear--;
+      } else if (currentCalMonth > 11) {
+        currentCalMonth = 0;
+        currentCalYear++;
+      }
+      renderCalendar();
+    }
+
+    function jumpToToday() {
+      const now = new Date();
+      currentCalYear = now.getFullYear();
+      currentCalMonth = now.getMonth();
+      selectDailyDate(getTodayStr());
+    }
+
+    function selectDailyDate(dateStr) {
+      selectedDailyDate = dateStr;
+      document.getElementById('selectedDateHeading').textContent = dateStr;
+
+      const entry = appData.dailyLogs[dateStr] || { photo: '', note: '' };
+      tempDailyPhotoBase64 = entry.photo || '';
+      document.getElementById('dailyNoteInput').value = entry.note || '';
+
+      updateDailyPhotoUI();
+      const savedBadge = document.getElementById('dailySavedBadge');
+      if (entry.photo || entry.note) {
+        savedBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
+        savedBadge.textContent = '已記錄 ✓';
+      } else {
+        savedBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-[#F4EFEA] text-[#8C705A]';
+        savedBadge.textContent = '尚未有紀錄';
+      }
+
+      renderCalendar();
+    }
+
+    function updateDailyPhotoUI() {
+      const preview = document.getElementById('dailyPhotoPreview');
+      const placeholder = document.getElementById('dailyPhotoPlaceholder');
+      const removeBtn = document.getElementById('removeDailyPhotoBtn');
+      const zoomBtn = document.getElementById('zoomDailyPhotoBtn');
+
+      if (tempDailyPhotoBase64) {
+        preview.src = tempDailyPhotoBase64;
+        preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        removeBtn.classList.remove('hidden');
+        zoomBtn.classList.remove('hidden');
+      } else {
+        preview.src = '';
+        preview.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        removeBtn.classList.add('hidden');
+        zoomBtn.classList.add('hidden');
+      }
+    }
+
+    function triggerDailyPhotoInput() {
+      document.getElementById('dailyPhotoInput').click();
+    }
+
+    async function handleDailyPhotoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        tempDailyPhotoBase64 = await compressImageFile(file, 850, 0.75);
+        updateDailyPhotoUI();
+        showToast('📷 相片已載入，記得按「儲存今日紀錄」');
+      } catch (err) {
+        showToast('⚠️ 圖片讀取失敗');
+      }
+      e.target.value = '';
+    }
+
+    function removeDailyPhoto() {
+      tempDailyPhotoBase64 = '';
+      updateDailyPhotoUI();
+    }
+
+    function previewCurrentDailyPhoto() {
+      if (tempDailyPhotoBase64) openLightbox(tempDailyPhotoBase64);
+    }
+
+    function appendMoodTag(tag) {
+      const box = document.getElementById('dailyNoteInput');
+      const cur = box.value.trim();
+      box.value = cur ? `${cur} | ${tag}` : tag;
+    }
+
+    function saveDailyEntry() {
+      const note = document.getElementById('dailyNoteInput').value.trim();
+      if (!tempDailyPhotoBase64 && !note) {
+        delete appData.dailyLogs[selectedDailyDate];
+      } else {
+        appData.dailyLogs[selectedDailyDate] = {
+          photo: tempDailyPhotoBase64,
+          note
+        };
+      }
+      saveData();
+      selectDailyDate(selectedDailyDate);
+      showToast(`🐾 ${selectedDailyDate} 每日紀錄已儲存！`);
+    }
+
+    function clearDailyEntry() {
+      delete appData.dailyLogs[selectedDailyDate];
+      saveData();
+      selectDailyDate(selectedDailyDate);
+      showToast(`🗑️ 已清空 ${selectedDailyDate} 紀錄`);
+    }
+
+    // ================= 2. 定期護理 (Recurring Care) =================
+    function getCategoryIcon(cat) {
+      const map = {
+        '杜蟲藥': '💊',
+        '心絲蟲': '❤️',
+        '沖涼': '🛁',
+        '剪指甲': '✂️',
+        '疫苗': '💉',
+        '其他': '🐾'
+      };
+      return map[cat] || '🐾';
+    }
+
+    function renderCareCards() {
+      const container = document.getElementById('careCardsGrid');
+      container.innerHTML = '';
+
+      const sorted = [...appData.careItems].sort((a, b) => {
+        const nextA = addDays(a.lastDate, a.intervalDays);
+        const nextB = addDays(b.lastDate, b.intervalDays);
+        return nextA.localeCompare(nextB);
+      });
+
+      if (sorted.length === 0) {
+        container.innerHTML = `<div class="shiba-card p-6 text-center text-xs text-[#8C705A]">尚未新增護理項目，點擊右上角「＋ 新增項目」開始設定。</div>`;
+        return;
+      }
+
+      sorted.forEach(item => {
+        const nextDate = addDays(item.lastDate, item.intervalDays);
+        const daysLeft = diffDaysFromToday(nextDate);
+
+        let statusBadge = '';
+        let barColor = 'bg-emerald-500';
+        if (daysLeft < 0) {
+          statusBadge = `<span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">已逾期 ${Math.abs(daysLeft)} 日</span>`;
+          barColor = 'bg-rose-500';
+        } else if (daysLeft === 0) {
+          statusBadge = `<span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">今日到期！</span>`;
+          barColor = 'bg-amber-500';
+        } else if (daysLeft <= 5) {
+          statusBadge = `<span class="text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">剩 ${daysLeft} 日</span>`;
+          barColor = 'bg-amber-500';
+        } else {
+          statusBadge = `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">剩 ${daysLeft} 日</span>`;
+        }
+
+        const elapsed = Math.max(1, item.intervalDays - daysLeft);
+        const pct = Math.min(100, Math.max(8, Math.round((elapsed / Math.max(1, item.intervalDays)) * 100)));
+
+        const card = document.createElement('div');
+        card.className = 'shiba-card p-4 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#FFF3E4] text-[#B85D19] inline-block mb-1">
+                ${getCategoryIcon(item.category)} ${escapeHTML(item.category)} • 每 ${item.intervalDays} 日
+              </span>
+              <h3 class="font-black text-[#4A3728] text-sm leading-snug">${escapeHTML(item.name)}</h3>
+              <p class="text-xs text-[#8C705A] mt-0.5">下次到期：<strong class="text-[#4A3728]">${nextDate}</strong>（上次：${item.lastDate}）</p>
+              ${item.notes ? `<p class="text-[11px] text-[#9A7E68] mt-1.5 bg-[#FAF5EF] px-2.5 py-1 rounded-lg">${escapeHTML(item.notes)}</p>` : ''}
+            </div>
+            ${statusBadge}
+          </div>
+
+          <div class="w-full h-1.5 bg-[#F2E4D6] rounded-full overflow-hidden">
+            <div class="h-full ${barColor} rounded-full transition-all" style="width: ${pct}%"></div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-1.5 pt-0.5">
+            <button type="button" onclick="completeCareToday('${item.id}')"
+              class="col-span-6 shiba-btn-primary text-xs font-bold py-2.5 rounded-xl cursor-pointer">
+              ✓ 今日已完成
+            </button>
+            <button type="button" onclick="openCareModal('${item.id}')"
+              class="col-span-3 bg-[#FAF1E6] active:bg-[#F3E2CE] text-[#6E533E] border border-[#E5D2BF] text-xs font-bold py-2.5 rounded-xl cursor-pointer">
+              ✏️ 更改
+            </button>
+            <button type="button" onclick="exportSingleICS('${item.id}')"
+              class="col-span-3 shiba-btn-soft text-xs font-bold py-2.5 rounded-xl cursor-pointer">
+              📅 日曆
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function completeCareToday(id) {
+      const item = appData.careItems.find(x => x.id === id);
+      if (!item) return;
+      item.lastDate = getTodayStr();
+      saveData();
+      renderCareCards();
+      showToast(`🎉 已完成「${item.name}」，下次已自動順延！`);
+    }
+
+    function openCareModal(editId = null) {
+      const titleEl = document.getElementById('careModalTitle');
+      const delBtn = document.getElementById('deleteCareBtn');
+      document.getElementById('careEditId').value = editId || '';
+
+      if (editId) {
+        const item = appData.careItems.find(x => x.id === editId);
+        if (!item) return;
+        titleEl.textContent = '更改護理項目設定';
+        document.getElementById('careCategoryInput').value = item.category;
+        document.getElementById('careNameInput').value = item.name;
+        document.getElementById('careLastDateInput').value = item.lastDate;
+        document.getElementById('careIntervalInput').value = item.intervalDays;
+        document.getElementById('careNotesInput').value = item.notes || '';
+        delBtn.classList.remove('hidden');
+      } else {
+        titleEl.textContent = '新增定期護理項目';
+        document.getElementById('careCategoryInput').value = '杜蟲藥';
+        document.getElementById('careNameInput').value = '';
+        document.getElementById('careLastDateInput').value = getTodayStr();
+        document.getElementById('careIntervalInput').value = 30;
+        document.getElementById('careNotesInput').value = '';
+        delBtn.classList.add('hidden');
+      }
+      document.getElementById('careModal').classList.remove('hidden');
+    }
+
+    function saveCareItem(e) {
+      e.preventDefault();
+      const editId = document.getElementById('careEditId').value;
+      const payload = {
+        category: document.getElementById('careCategoryInput').value,
+        name: document.getElementById('careNameInput').value.trim(),
+        lastDate: document.getElementById('careLastDateInput').value,
+        intervalDays: Number(document.getElementById('careIntervalInput').value),
+        notes: document.getElementById('careNotesInput').value.trim()
+      };
+
+      if (editId) {
+        const idx = appData.careItems.findIndex(x => x.id === editId);
+        if (idx !== -1) appData.careItems[idx] = { ...appData.careItems[idx], ...payload };
+        showToast('✅ 已更新護理項目');
+      } else {
+        appData.careItems.push({ id: 'care_' + Date.now(), ...payload });
+        showToast('✅ 已新增護理項目');
+      }
+      saveData();
+      renderCareCards();
+      closeModal('careModal');
+    }
+
+    function deleteCurrentCareItem() {
+      const editId = document.getElementById('careEditId').value;
+      if (!editId) return;
+      appData.careItems = appData.careItems.filter(x => x.id !== editId);
+      saveData();
+      renderCareCards();
+      closeModal('careModal');
+      showToast('🗑️ 已刪除該護理項目');
+    }
+
+    // ================= 3. 體重變化趨勢 (Weight Trend) =================
+    function renderWeights() {
+      const sorted = [...appData.weights].sort((a, b) => a.date.localeCompare(b.date));
+      const latestDisplay = document.getElementById('latestWeightDisplay');
+      const diffDisplay = document.getElementById('weightDiffDisplay');
+
+      if (sorted.length > 0) {
+        const latest = sorted[sorted.length - 1];
+        latestDisplay.textContent = Number(latest.weight).toFixed(2);
+        if (sorted.length >= 2) {
+          const prev = sorted[sorted.length - 2];
+          const diff = (latest.weight - prev.weight).toFixed(2);
+          diffDisplay.textContent = diff > 0
+            ? `較上次增加 +${diff} kg（${latest.date}）`
+            : diff < 0
+              ? `較上次減少 ${diff} kg（${latest.date}）`
+              : `與上次持平（${latest.date}）`;
+        } else {
+          diffDisplay.textContent = `測量日期：${latest.date}`;
+        }
+      } else {
+        latestDisplay.textContent = '--';
+        diffDisplay.textContent = '尚未有體重紀錄';
+      }
+
+      const listEl = document.getElementById('weightHistoryList');
+      listEl.innerHTML = '';
+      [...sorted].reverse().forEach(w => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between text-xs bg-[#FAF5EF] px-3 py-2 rounded-xl';
+        row.innerHTML = `
+          <span class="font-medium text-[#6E533E]">${w.date}</span>
+          <div class="flex items-center gap-3">
+            <span class="font-black text-[#4A3728]">${Number(w.weight).toFixed(2)} kg</span>
+            <button type="button" onclick="deleteWeight('${w.id}')" class="text-[#B59B84] hover:text-rose-600 font-bold cursor-pointer">✕</button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+
+      const canvas = document.getElementById('weightChart');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (weightChartInstance) weightChartInstance.destroy();
+
+      weightChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: sorted.map(w => w.date.slice(5)),
+          datasets: [{
+            label: '體重 (kg)',
+            data: sorted.map(w => w.weight),
+            borderColor: '#D97224',
+            backgroundColor: 'rgba(232, 141, 56, 0.16)',
+            borderWidth: 3,
+            pointBackgroundColor: '#FFFFFF',
+            pointBorderColor: '#D97224',
+            pointBorderWidth: 2.5,
+            pointRadius: 5,
+            tension: 0.3,
+            fill: true
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              grid: { color: '#F3E5D8' },
+              ticks: { color: '#8C705A', font: { size: 11 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: '#8C705A', font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function addWeightRecord(e) {
+      e.preventDefault();
+      const date = document.getElementById('weightDateInput').value;
+      const weight = parseFloat(document.getElementById('weightValInput').value);
+      if (!date || isNaN(weight)) return;
+
+      appData.weights.push({ id: 'w_' + Date.now(), date, weight });
+      document.getElementById('weightValInput').value = '';
+      saveData();
+      renderWeights();
+      showToast(`⚖️ 已記錄體重 ${weight.toFixed(2)} kg`);
+    }
+
+    function deleteWeight(id) {
+      appData.weights = appData.weights.filter(w => w.id !== id);
+      saveData();
+      renderWeights();
+    }
+
+    // ================= 4. 醫療病歷 (Vet Logs) =================
+    function renderVetVisits() {
+      const container = document.getElementById('vetListContainer');
+      container.innerHTML = '';
+
+      if (appData.vetVisits.length === 0) {
+        container.innerHTML = `<div class="shiba-card p-6 text-center text-xs text-[#9A7E68]">暫無看診紀錄，希望大帝一直健康活潑！🐾</div>`;
+        return;
+      }
+
+      const sorted = [...appData.vetVisits].sort((a, b) => b.date.localeCompare(a.date));
+      sorted.forEach(v => {
+        const card = document.createElement('div');
+        card.className = 'shiba-card p-4 space-y-2';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs font-black text-[#D97224]">${v.date}</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-[#FFF3E4] text-[#4A3728]">${escapeHTML(v.clinic)}</span>
+              </div>
+              <p class="text-sm font-black text-[#4A3728]">${escapeHTML(v.diagnosis)}</p>
+              ${v.meds ? `<p class="text-xs text-[#6E533E] leading-relaxed">${escapeHTML(v.meds)}</p>` : ''}
+            </div>
+            ${v.receiptPhoto ? `
+              <img src="${v.receiptPhoto}" onclick="openLightbox('${v.receiptPhoto}')" alt="醫療單據"
+                class="w-16 h-16 rounded-xl object-cover border border-[#E5D2BF] cursor-pointer shrink-0" title="點擊放大單據" />
+            ` : ''}
+          </div>
+          <div class="pt-1 flex justify-end">
+            <button type="button" onclick="deleteVetVisit('${v.id}')" class="text-[11px] text-[#B59B84] hover:text-rose-600 font-bold cursor-pointer">
+              🗑️ 刪除紀錄
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function openVetModal() {
+      document.getElementById('vetDateInput').value = getTodayStr();
+      document.getElementById('vetClinicInput').value = '';
+      document.getElementById('vetDiagnosisInput').value = '';
+      document.getElementById('vetMedsInput').value = '';
+      document.getElementById('vetReceiptInput').value = '';
+      tempVetPhotoBase64 = '';
+      document.getElementById('vetReceiptPreview').classList.add('hidden');
+      document.getElementById('vetModal').classList.remove('hidden');
+    }
+
+    async function handleVetPhotoSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      tempVetPhotoBase64 = await compressImageFile(file, 900, 0.75);
+      const prev = document.getElementById('vetReceiptPreview');
+      prev.src = tempVetPhotoBase64;
+      prev.classList.remove('hidden');
+    }
+
+    function saveVetVisit(e) {
+      e.preventDefault();
+      appData.vetVisits.push({
+        id: 'vet_' + Date.now(),
+        date: document.getElementById('vetDateInput').value,
+        clinic: document.getElementById('vetClinicInput').value.trim(),
+        diagnosis: document.getElementById('vetDiagnosisInput').value.trim(),
+        meds: document.getElementById('vetMedsInput').value.trim(),
+        receiptPhoto: tempVetPhotoBase64
+      });
+      saveData();
+      renderVetVisits();
+      closeModal('vetModal');
+      showToast('🏥 已儲存看診紀錄');
+    }
+
+    function deleteVetVisit(id) {
+      appData.vetVisits = appData.vetVisits.filter(v => v.id !== id);
+      saveData();
+      renderVetVisits();
+    }
+
+    // ================= 5. 狗牌資料 (Dog Tag & Profile) =================
+    function renderProfile() {
+      const p = appData.profile;
+      document.getElementById('profileName').textContent = p.name;
+      document.getElementById('profileGender').textContent = p.gender;
+      document.getElementById('profileAge').textContent = p.age;
+      document.getElementById('profileBreed').textContent = p.breed;
+
+      document.getElementById('displayLicenseNo').textContent = p.licenseNo || '未填寫';
+      document.getElementById('displayMicrochipNo').textContent = p.microchipNo || '未填寫';
+      document.getElementById('displayLicenseIssue').textContent = p.licenseIssue || '--';
+      document.getElementById('displayLicenseExpiry').textContent = p.licenseExpiry || '--';
+
+      const badge = document.getElementById('licenseStatusBadge');
+      if (p.licenseExpiry) {
+        const daysLeft = diffDaysFromToday(p.licenseExpiry);
+        if (daysLeft < 0) {
+          badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700';
+          badge.textContent = `🏷️ 已過期 ${Math.abs(daysLeft)} 日`;
+        } else if (daysLeft <= 60) {
+          badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+          badge.textContent = `🏷️ 剩 ${daysLeft} 日需續牌`;
+        } else {
+          badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+          badge.textContent = `🐾 有效中（餘 ${daysLeft} 日）`;
+        }
+      }
+    }
+
+    function openProfileModal() {
+      const p = appData.profile;
+      document.getElementById('editDogName').value = p.name;
+      document.getElementById('editDogGender').value = p.gender;
+      document.getElementById('editDogAge').value = p.age;
+      document.getElementById('editDogBreed').value = p.breed;
+      document.getElementById('editLicenseNo').value = p.licenseNo || '';
+      document.getElementById('editMicrochipNo').value = p.microchipNo || '';
+      document.getElementById('editLicenseIssue').value = p.licenseIssue || '';
+      document.getElementById('editLicenseExpiry').value = p.licenseExpiry || '';
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      appData.profile = {
+        name: document.getElementById('editDogName').value.trim(),
+        gender: document.getElementById('editDogGender').value.trim(),
+        age: document.getElementById('editDogAge').value.trim(),
+        breed: document.getElementById('editDogBreed').value.trim(),
+        licenseNo: document.getElementById('editLicenseNo').value.trim(),
+        microchipNo: document.getElementById('editMicrochipNo').value.trim(),
+        licenseIssue: document.getElementById('editLicenseIssue').value,
+        licenseExpiry: document.getElementById('editLicenseExpiry').value
+      };
+      saveData();
+      renderProfile();
+      closeModal('profileModal');
+      showToast('🐕 大帝檔案與狗牌資料已更新！');
+    }
+
+    function copyDogTagInfo() {
+      const p = appData.profile;
+      const text = `🐕【${p.name} 狗牌與晶片資料】\n🏷️ 狗牌編號：${p.licenseNo}\n🔖 晶片號碼：${p.microchipNo}\n🐾 續牌到期日：${p.licenseExpiry}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('🏷️ 已複製狗牌與晶片號碼！'))
+          .catch(() => fallbackCopyText(text));
+      } else {
+        fallbackCopyText(text);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('🏷️ 已複製狗牌與晶片號碼！');
+      } catch (err) {
+        showToast('⚠️ 無法自動複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ================= 6. .ics Calendar Export =================
+    function buildICSEvent(uid, dateStr, summary, description) {
+      const dt = dateStr.replace(/-/g, '');
+      return [
+        'BEGIN:VEVENT',
+        `UID:${uid}@curry-shiba-dashboard`,
+        `DTSTAMP:${dt}T010000Z`,
+        `DTSTART:${dt}T090000`,
+        `DTEND:${dt}T093000`,
+        `SUMMARY:${summary}`,
+        `DESCRIPTION:${description}`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT0M',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${summary}`,
+        'END:VALARM',
+        'END:VEVENT'
+      ].join('\r\n');
+    }
+
+    function downloadICS(filename, eventsArray) {
+      const content = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//CURRY Shiba Dashboard//ZH-HK',
+        ...eventsArray,
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([content], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportSingleICS(careId) {
+      const item = appData.careItems.find(x => x.id === careId);
+      if (!item) return;
+      const nextDate = addDays(item.lastDate, item.intervalDays);
+      const ev = buildICSEvent(
+        item.id + '_' + nextDate,
+        nextDate,
+        `🐾 CURRY 護理提醒：${item.category} - ${item.name}`,
+        item.notes || '柴犬大帝御用健康手帖自動提醒'
+      );
+      downloadICS(`CURRY_${item.category}_${nextDate}.ics`, [ev]);
+      showToast('📅 已下載行事曆提醒 (.ics)');
+    }
+
+    function exportLicenseRenewalICS() {
+      const expiry = appData.profile.licenseExpiry;
+      if (!expiry) {
+        showToast('⚠️ 請先設定狗牌續牌到期日');
+        return;
+      }
+      const ev = buildICSEvent(
+        'dog_license_' + expiry,
+        expiry,
+        `🐕 CURRY 狗牌續牌到期日（🏷️ ${appData.profile.licenseNo || ''}）`,
+        `🔖 晶片號碼：${appData.profile.microchipNo || ''}`
+      );
+      downloadICS(`CURRY_狗牌續牌_${expiry}.ics`, [ev]);
+      showToast('📅 已下載狗牌續牌日曆提醒 (.ics)');
+    }
+
+    function exportAllICS() {
+      const events = appData.careItems.map(item => {
+        const nextDate = addDays(item.lastDate, item.intervalDays);
+        return buildICSEvent(
+          item.id + '_' + nextDate,
+          nextDate,
+          `🐾 CURRY 護理提醒：${item.category} - ${item.name}`,
+          item.notes || '柴犬大帝御用健康手帖自動提醒'
+        );
+      });
+      if (appData.profile.licenseExpiry) {
+        events.push(buildICSEvent(
+          'dog_license_' + appData.profile.licenseExpiry,
+          appData.profile.licenseExpiry,
+          `🐕 CURRY 狗牌續牌到期日（🏷️ ${appData.profile.licenseNo || ''}）`,
+          `🔖 晶片號碼：${appData.profile.microchipNo || ''}`
+        ));
+      }
+      downloadICS(`CURRY_全部健康提醒_${getTodayStr()}.ics`, events);
+      showToast('📅 已匯出全部提醒 (.ics)');
+    }
+
+    // ================= 7. JSON Backup & Restore =================
+    function openBackupModal() {
+      document.getElementById('backupModal').classList.remove('hidden');
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `CURRY_健康手帖備份_${getTodayStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('💾 已下載 JSON 備份檔');
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          if (!imported.profile || !Array.isArray(imported.careItems)) throw new Error('Invalid format');
+          appData = {
+            ...defaultData,
+            ...imported,
+            profile: { ...defaultData.profile, ...imported.profile },
+            dailyLogs: imported.dailyLogs || {}
+          };
+          saveData();
+          initAll();
+          closeModal('backupModal');
+          showToast('🎉 備份資料已成功還原！');
+        } catch (err) {
+          showToast('⚠️ 檔案格式不正確，還原失敗');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    // ================= Initialization =================
+    function initAll() {
+      document.getElementById('weightDateInput').value = getTodayStr();
+      renderProfile();
+      renderCareCards();
+      selectDailyDate(selectedDailyDate);
+      renderVetVisits();
+      switchTab(appData.activeTab || 'daily');
+    }
+
+    window.addEventListener('DOMContentLoaded', initAll);
+  </script>
+</body>
+</html>
